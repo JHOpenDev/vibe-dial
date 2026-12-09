@@ -21,5 +21,5 @@ constexpr uint32_t DOUBLE_CLICK_MS = 280;
 constexpr uint32_t LONG_PRESS_MS = 800;
 constexpr uint32_t HID_KEY_HOLD_MS = 12;
 
-constexpr const char *BLE_DEVICE_NAME = "EC11-Approval";
+constexpr const char *BLE_DEVICE_NAME = "VibeDial";
 constexpr const char *BLE_MANUFACTURER = "JH";

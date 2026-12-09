@@ -1,4 +1,4 @@
-# ESP32-S3 + EC11 Approval Controller
+# VibeDial — ESP32-S3 + EC11 Approval Controller
 
 [中文](README.md) · [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -16,7 +16,7 @@ Turn an EC11 rotary encoder into a standard USB/BLE keyboard for **foreground ap
 | Switch terminal | GPIO6 |
 | Other switch terminal | GND |
 
-Pins are configurable in `firmware/ec11-approval/config.h`. The firmware uses internal pull-ups. Use 3.3V logic and avoid the native USB, strapping, flash, and PSRAM pins of your specific board.
+Pins are configurable in `firmware/vibe-dial/config.h`. The firmware uses internal pull-ups. Use 3.3V logic and avoid the native USB, strapping, flash, and PSRAM pins of your specific board.
 
 ## Controls
 
@@ -66,7 +66,7 @@ arduino-cli compile \
   --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,USBMode=default" \
   --warnings all \
   --build-path "$PWD/build/usb" \
-  "$PWD/firmware/ec11-approval"
+  "$PWD/firmware/vibe-dial"
 ```
 
 Replace the serial port with your own and upload:
@@ -76,7 +76,7 @@ arduino-cli compile \
   --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,USBMode=default" \
   --warnings all \
   --upload -p /dev/cu.usbmodemXXXX \
-  "$PWD/firmware/ec11-approval"
+  "$PWD/firmware/vibe-dial"
 ```
 
 Use `arduino-cli board list` to identify the port. Do not erase flash for a normal firmware update.
@@ -101,7 +101,7 @@ arduino-cli compile \
   --warnings all \
   --library "$HOME/Arduino/libraries/ESP32-BLE-Keyboard" \
   --build-path "$PWD/build/ble" \
-  "$PWD/firmware/ec11-approval"
+  "$PWD/firmware/vibe-dial"
 ```
 
 Pair the system with **EC11-Approval**. Do not use compiler extra-flag overrides to switch transports; edit the config header and use the normal build command.
@@ -120,7 +120,7 @@ python3 -I -m unittest discover -s tests -p 'test_*.py'
 
 mkdir -p build/tests
 c++ -std=c++11 -Wall -Wextra -Werror \
-  -Ifirmware/ec11-approval \
+  -Ifirmware/vibe-dial \
   tests/encoder_decoder_test.cpp \
   -o build/tests/encoder_decoder_test
 ./build/tests/encoder_decoder_test

@@ -1,5 +1,5 @@
 /*
- * ESP32-S3 + EC11 审批控制器
+ * VibeDial — ESP32-S3 + EC11 审批控制器
  * 旋转 = 选择，短按 = Enter，双击 = 切换导航模式，长按 = Esc。
  * 只向当前前台窗口发送标准键盘输入，不自动识别或批准后台请求。
  */
@@ -202,9 +202,9 @@ void setup() {
 
 #if EC11_USE_BLE
   keyboard.begin();
-  Serial.println("TRANSPORT: BLE; pair EC11-Approval on the Mac");
+  Serial.println("TRANSPORT: BLE; pair VibeDial on the Mac");
 #else
-  USB.productName("EC11 Approval");
+  USB.productName("VibeDial");
   USB.manufacturerName("JH");
   keyboard.begin();
   USB.begin();
@@ -213,7 +213,7 @@ void setup() {
 
   attachInterrupt(digitalPinToInterrupt(PIN_ENC_A), onEncoderChange, CHANGE);
   attachInterrupt(digitalPinToInterrupt(PIN_ENC_B), onEncoderChange, CHANGE);
-  Serial.printf("EC11 Approval ready; MODE: %s\n", modeName());
+  Serial.printf("VibeDial ready; MODE: %s\n", modeName());
 }
 
 void loop() {

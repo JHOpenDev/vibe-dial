@@ -1,4 +1,4 @@
-# ESP32-S3 + EC11 审批控制器
+# VibeDial — ESP32-S3 + EC11 审批控制器
 
 [English](README.en.md) · [MIT License](LICENSE) · [第三方说明](THIRD_PARTY_NOTICES.md)
 
@@ -20,7 +20,7 @@
 
 ## 接线
 
-默认引脚位于 [`firmware/ec11-approval/config.h`](firmware/ec11-approval/config.h)。
+默认引脚位于 [`firmware/vibe-dial/config.h`](firmware/vibe-dial/config.h)。
 
 | EC11 | ESP32-S3 |
 |---|---|
@@ -106,7 +106,7 @@ arduino-cli compile \
   --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,USBMode=default" \
   --warnings all \
   --build-path "$PWD/build/usb" \
-  "$PWD/firmware/ec11-approval"
+  "$PWD/firmware/vibe-dial"
 ```
 
 上传（把端口替换为实际值；Windows 使用对应 COM 口）：
@@ -116,7 +116,7 @@ arduino-cli compile \
   --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,USBMode=default" \
   --warnings all \
   --upload -p /dev/cu.usbmodemXXXX \
-  "$PWD/firmware/ec11-approval"
+  "$PWD/firmware/vibe-dial"
 ```
 
 正常重刷不要擦除 Flash。串口编号可能在 TinyUSB 和下载模式之间变化，先用 `arduino-cli board list` 确认。
@@ -162,7 +162,7 @@ arduino-cli compile \
   --warnings all \
   --library "$HOME/Arduino/libraries/ESP32-BLE-Keyboard" \
   --build-path "$PWD/build/ble" \
-  "$PWD/firmware/ec11-approval"
+  "$PWD/firmware/vibe-dial"
 ```
 
 在系统蓝牙设置中配对 **EC11-Approval**。补丁将认证改为 `ESP_LE_AUTH_BOND`，规避 S3 上 macOS 静默丢弃 HID 报文的问题。
@@ -193,7 +193,7 @@ EC11 解码器测试：
 ```bash
 mkdir -p build/tests
 c++ -std=c++11 -Wall -Wextra -Werror \
-  -Ifirmware/ec11-approval \
+  -Ifirmware/vibe-dial \
   tests/encoder_decoder_test.cpp \
   -o build/tests/encoder_decoder_test
 ./build/tests/encoder_decoder_test
@@ -210,7 +210,7 @@ c++ -std=c++11 -Wall -Wextra -Werror \
 ## 目录
 
 ```text
-firmware/ec11-approval/   Arduino 固件与配置
+firmware/vibe-dial/   Arduino 固件与配置
 scripts/                 BLE 上游补丁工具
 tests/                   C++ 与 Python 单元测试
 LICENSE                  本项目 MIT 许可证
