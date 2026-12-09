@@ -61,6 +61,8 @@ The default configuration is USB:
 #define EC11_USE_BLE 0
 ```
 
+Compile (the USB device name comes from [`firmware/vibe-dial/build_opt.h`](firmware/vibe-dial/build_opt.h); the core starts USB before `setup()`, so renaming at runtime has no effect):
+
 ```bash
 arduino-cli compile \
   --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,USBMode=default" \
@@ -104,7 +106,7 @@ arduino-cli compile \
   "$PWD/firmware/vibe-dial"
 ```
 
-Pair the system with **EC11-Approval**. Do not use compiler extra-flag overrides to switch transports; edit the config header and use the normal build command.
+Pair the system with **VibeDial**. Do not use compiler extra-flag overrides to switch transports; edit the config header and use the normal build command.
 
 ## Calibration
 
@@ -112,6 +114,8 @@ Pair the system with **EC11-Approval**. Do not use compiler extra-flag overrides
 - One detent emits multiple steps: increase `EC11_STEPS_PER_DETENT`.
 - Several detents are needed for one step: decrease `EC11_STEPS_PER_DETENT`.
 - Missed or reversed steps: check common ground, contacts, and wiring.
+- Device name shows `ESP32S3_DEV` instead of `VibeDial`: `firmware/vibe-dial/build_opt.h` missing or not applied; key input is unaffected.
+- Edited `build_opt.h` but the name is stale: arduino-cli's incremental cache does not rebuild the core for option-file changes; rebuild with `--clean` or a fresh `--build-path` before uploading.
 
 ## Tests
 

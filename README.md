@@ -99,7 +99,7 @@
 #define EC11_USE_BLE 0
 ```
 
-编译：
+编译（USB 设备名来自 [`firmware/vibe-dial/build_opt.h`](firmware/vibe-dial/build_opt.h)；core 在 `setup()` 之前就已启动 USB，运行时改名无效）：
 
 ```bash
 arduino-cli compile \
@@ -165,7 +165,7 @@ arduino-cli compile \
   "$PWD/firmware/vibe-dial"
 ```
 
-在系统蓝牙设置中配对 **EC11-Approval**。补丁将认证改为 `ESP_LE_AUTH_BOND`，规避 S3 上 macOS 静默丢弃 HID 报文的问题。
+在系统蓝牙设置中配对 **VibeDial**。补丁将认证改为 `ESP_LE_AUTH_BOND`，规避 S3 上 macOS 静默丢弃 HID 报文的问题。
 
 **不要**用 `--build-property compiler.cpp.extra_flags=-D...` 或覆盖 `build.extra_flags` 切换 BLE；实测可能破坏 core 的正常构建/链接。只改 `config.h` 后正常编译。
 
@@ -178,6 +178,8 @@ arduino-cli compile \
 | 多格才走一项 | 减小该值，例如 4 → 2 或 1 |
 | 快速旋转漏步、随机反向 | 检查公共地、接触和线缆 |
 | USB 没有键盘设备 | 使用原生 USB 口和数据线，确认 FQBN 含 `USBMode=default` |
+| 设备名显示 `ESP32S3_DEV` 而不是 `VibeDial` | `firmware/vibe-dial/build_opt.h` 缺失或未生效；按键功能不受影响 |
+| 修改了 `build_opt.h` 但设备名没变 | arduino-cli 增量缓存不会因选项文件重编核心；用 `--clean` 或新的 `--build-path` 重新构建再上传 |
 | BLE 已连接但无输入 | 确认三处补丁已应用；必要时删除系统配对后重配 |
 
 ## 测试

@@ -204,8 +204,8 @@ void setup() {
   keyboard.begin();
   Serial.println("TRANSPORT: BLE; pair VibeDial on the Mac");
 #else
-  USB.productName("VibeDial");
-  USB.manufacturerName("JH");
+  // USB 名称（VibeDial）来自固件目录的 build_opt.h：core 在 setup() 之前
+  // 就已 USB.begin()，运行时再改 productName 为时已晚。
   keyboard.begin();
   USB.begin();
   Serial.println("TRANSPORT: USB HID");
